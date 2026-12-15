@@ -1,0 +1,29 @@
+# MySQL 8.4 Group Replication, multi-primary, over Tailscale.
+# Copy to: macOS /opt/homebrew/etc/my.cnf   Windows C:\ProgramData\MySQL\MySQL Server 8.4\my.ini
+# Then replace the 3 values marked CHANGE below, and restart MySQL.
+# Windows: use group_replication.dll and mysql_clone.dll instead of .so.
+[mysqld]
+server_id = 1                       # CHANGE: 1, 2, 3 or 4 (unique per laptop)
+bind_address = 0.0.0.0
+report_host = 100.x.x.x             # CHANGE: this laptop's Tailscale IP
+gtid_mode = ON
+enforce_gtid_consistency = ON
+binlog_format = ROW
+plugin_load_add = group_replication.so
+plugin_load_add = mysql_clone.so
+
+# Large loads: keep each transaction under this (default 150MB).
+loose_group_replication_transaction_size_limit = 100000000
+
+loose_group_replication_group_name = "61509758-c9e4-4618-a77d-86275bbbe368"
+loose_group_replication_local_address = "100.x.x.x:33061"   # CHANGE: same IP as report_host
+# CHANGE: the 4 Tailscale IPs, same line on every laptop
+loose_group_replication_group_seeds = "100.a.a.a:33061,100.b.b.b:33061,100.c.c.c:33061,100.d.d.d:33061"
+loose_group_replication_ip_allowlist = "127.0.0.1,100.64.0.0/10"   # Tailscale range
+loose_group_replication_single_primary_mode = OFF
+loose_group_replication_enforce_update_everywhere_checks = ON
+loose_group_replication_bootstrap_group = OFF
+loose_group_replication_start_on_boot = OFF
+loose_group_replication_recovery_get_public_key = ON
+# Joiners copy the data with CLONE when they are more than this many transactions behind.
+loose_group_replication_clone_threshold = 1000
