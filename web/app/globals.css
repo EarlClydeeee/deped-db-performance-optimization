@@ -127,7 +127,7 @@ button.busy { pointer-events: none; background: var(--accent); }
 @media (prefers-reduced-motion: reduce) { .sl *, .field.busy::after { animation-duration: 6s; } * { transition: none !important; } }
 @media (max-width: 560px) { header nav { gap: 1rem; } .results .id { display: none; } }
 
-/* page changes: new content eases in, search results follow one by one */
-.page { animation: enter .28s var(--ease) both; }
+/* page changes: whatever the page renders eases in (the loader first, then the real content when the query finishes) */
+.page > * { animation: enter .3s var(--ease) both; }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
-@media (prefers-reduced-motion: reduce) { .page, .results li, .opts { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .page > *, .results li, .opts { animation: none; } }
