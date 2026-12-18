@@ -109,7 +109,10 @@ details.panel[open] summary { border-bottom: 1px solid var(--line); }
 .tabs a:hover { background: var(--accent-soft); color: var(--accent); }
 .tabs a[aria-current="page"] { background: var(--ink); color: #fff; }
 
-.skel { border-radius: 8px; background: linear-gradient(90deg, oklch(95% 0.005 255) 25%, oklch(98% 0.003 255) 50%, oklch(95% 0.005 255) 75%); background-size: 200% 100%; animation: shimmer 1.4s linear infinite; }
-@keyframes shimmer { to { background-position: -200% 0; } }
-@media (prefers-reduced-motion: reduce) { .skel { animation: none; } * { transition: none !important; } }
+.spin { display: inline-block; width: 15px; height: 15px; margin-right: .5rem; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
+button.busy { pointer-events: none; background: var(--accent); }
+.wait { display: grid; justify-items: center; gap: .9rem; margin: 22vh auto 0; color: var(--muted); text-align: center; }
+.wait .spin { width: 30px; height: 30px; margin: 0; border-width: 3px; color: var(--accent); }
+@keyframes spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2s; } * { transition: none !important; } }
 @media (max-width: 560px) { header nav { gap: 1rem; } .results .id { display: none; } }
