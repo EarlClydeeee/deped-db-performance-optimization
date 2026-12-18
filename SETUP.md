@@ -70,6 +70,8 @@ All members should show `ONLINE`.
 
 ## App
 
-    cd web && npm install && npm run dev      # http://localhost:3000
+    cd web && npm ci && npm run dev      # http://localhost:3000
+
+`npm ci` installs the versions already pinned in `web/package-lock.json`, so every laptop uses the same lockfile. Change `package.json` and `package-lock.json` only when adding or upgrading a dependency, then commit both files.
 
 It reads `DB_HOST`, `DB_PORT` (default 3307), `DB_USER` and `DB_PASSWORD` from the environment. Set `DB_PORT=3306` if your MySQL uses the default port.
