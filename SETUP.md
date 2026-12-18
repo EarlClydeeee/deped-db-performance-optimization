@@ -47,7 +47,8 @@ Ask the project lead for the shared password, edit both `CHANGE_ME` values in `m
 
     mysql -u root -p --local-infile=1 < create-db-table.sql
     mysql -u root -p --local-infile=1 deped_perf -e "SET GLOBAL local_infile=1; LOAD DATA LOCAL INFILE 'basic_education_institutions.csv' INTO TABLE schools CHARACTER SET utf8mb4 FIELDS TERMINATED BY ',' OPTIONALLY ENCLOSED BY '\"' LINES TERMINATED BY '\n' IGNORE 1 LINES"
-    # load the generated enrollments here (data generator, in batches of ~50k rows)
+    python3 generator/gen_enrollments.py        # about 15.8M rows into generated/ (~1 GB, 10 years; use --years 5 if short on disk)
+    generator/load_enrollments.sh               # loads in 100k-row batches
     mysql -u root -p < mysql/02-bootstrap-group.sql
 
 Run the bootstrap once only. Keep laptop 1 online while the others join.
