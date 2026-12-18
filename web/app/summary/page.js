@@ -23,7 +23,7 @@ export default async function Summary({ searchParams }) {
       <div className="tabs" role="navigation" aria-label="School year">
         {YEARS.map((v) => <Link key={v} href={`/summary?year=${v}`} aria-current={v === y ? "page" : undefined}>{v}</Link>)}
       </div>
-      <div className="panel tablewrap">
+      <div className="tablewrap">
         <table>
           <thead><tr><th>Region</th><th className="n">Learners</th><th>Share</th><th className="n">%</th></tr></thead>
           <tbody>

@@ -1,24 +1,22 @@
 import Link from "next/link";
-import Nav from "@/components/Nav";
 import "./globals.css";
 
-export const metadata = { title: "DepEd Schools", description: "DepEd school directory with enrollment data" };
+export const metadata = { title: "DepEd Schools", description: "Search DepEd schools and their enrollment" };
 
 export default function Layout({ children }) {
   return (
     <html lang="en">
       <body>
-        <div className="shell">
-          <aside>
-            <Link href="/" className="brand">
-              <span className="mark" aria-hidden="true">D</span>
-              <span>DepEd Schools<small>Directory and enrollment</small></span>
-            </Link>
-            <Nav />
-            <p className="aside-note">Enrollment numbers are synthetic.</p>
-          </aside>
-          <main>{children}</main>
-        </div>
+        <header>
+          <Link href="/" className="brand">DepEd Schools</Link>
+          <nav aria-label="More">
+            <Link href="/summary">Summary</Link>
+            <Link href="/replication">Database</Link>
+            <Link href="/add">Add school</Link>
+          </nav>
+        </header>
+        <main>{children}</main>
+        <footer>Enrollment numbers are synthetic.</footer>
       </body>
     </html>
   );

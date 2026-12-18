@@ -65,7 +65,7 @@ export default async function School({ params }) {
             <div className="chart"><Chart years={years} /></div>
             <div className="legend"><span><i style={{ background: "var(--accent)" }} />Male</span><span><i style={{ background: "var(--accent-mid)" }} />Female</span></div>
           </div>
-          <div className="panel tablewrap">
+          <div className="panel tablewrap" style={{ padding: "0 1.2rem" }}>
             <table>
               <thead><tr><th>Year</th>{GRADES.map((g) => <th key={g} className="n">{gradeName(g)}</th>)}</tr></thead>
               <tbody>

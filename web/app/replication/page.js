@@ -22,7 +22,7 @@ export default async function Database() {
         ))}
       </dl>
       <h2>Replication group</h2>
-      <div className="panel tablewrap">
+      <div className="panel tablewrap" style={{ padding: "0 1.2rem" }}>
         {inGroup ? (
           <table>
             <thead><tr><th>Member</th><th>State</th><th>Role</th></tr></thead>
@@ -32,8 +32,8 @@ export default async function Database() {
           <div className="empty"><b>This server is standalone.</b>It has not joined a group yet. See SETUP.md to start or join one.</div>
         )}
       </div>
-      <h2>Tables <Timing ms={ms} label="Info" /></h2>
-      <div className="panel tablewrap">
+      <h2>Tables <Timing ms={ms} /></h2>
+      <div className="panel tablewrap" style={{ padding: "0 1.2rem" }}>
         <table>
           <thead><tr><th>Table</th><th className="n">Rows (approx.)</th><th className="n">Data</th><th className="n">Indexes</th></tr></thead>
           <tbody>{tables.map((t) => <tr key={t.t}><td>{t.t}</td><td className="n">{Number(t.r).toLocaleString()}</td><td className="n">{mb(t.d)}</td><td className="n">{mb(t.i)}</td></tr>)}</tbody>
