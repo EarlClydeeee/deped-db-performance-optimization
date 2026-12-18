@@ -66,3 +66,9 @@ All members should show `ONLINE`.
 
 - Keep at least 3 laptops online, or the group stops accepting writes.
 - Never run `02-bootstrap-group.sql` again once the group exists.
+
+## App
+
+    cd web && npm install && npm run dev      # http://localhost:3000
+
+It reads `DB_HOST`, `DB_PORT` (default 3307), `DB_USER` and `DB_PASSWORD` from the environment. Set `DB_PORT=3306` if your MySQL uses the default port.
