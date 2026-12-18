@@ -23,13 +23,13 @@ export default function SearchBar({ initial }) {
           </label>
         ))}
       </div>
-      <div className="field">
+      <div className={busy ? "field busy" : "field"}>
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" aria-hidden="true"><path d="M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5" /></svg>
         <input
           name="q" defaultValue={initial.q} autoFocus autoComplete="off" aria-label="Search"
           placeholder={enr ? "School name or ID" : "School name, municipality, division or region"}
         />
-        <button className={busy ? "busy" : ""}>{busy ? <><span className="spin" aria-hidden="true" />Searching</> : "Search"}</button>
+        <button className={busy ? "busy" : ""}>{busy ? "Searching…" : "Search"}</button>
       </div>
       {enr && (
         <div className="opts">

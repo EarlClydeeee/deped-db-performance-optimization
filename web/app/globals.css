@@ -109,10 +109,15 @@ details.panel[open] summary { border-bottom: 1px solid var(--line); }
 .tabs a:hover { background: var(--accent-soft); color: var(--accent); }
 .tabs a[aria-current="page"] { background: var(--ink); color: #fff; }
 
-.spin { display: inline-block; width: 15px; height: 15px; margin-right: .5rem; vertical-align: -2px; border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%; animation: spin .7s linear infinite; }
 button.busy { pointer-events: none; background: var(--accent); }
-.wait { display: grid; justify-items: center; gap: .9rem; margin: 22vh auto 0; color: var(--muted); text-align: center; }
-.wait .spin { width: 30px; height: 30px; margin: 0; border-width: 3px; color: var(--accent); }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2s; } * { transition: none !important; } }
+.field { position: relative; overflow: hidden; }
+.field.busy::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 35%; border-radius: 3px; background: linear-gradient(90deg, transparent, var(--accent), var(--accent-mid)); animation: sweep 1.1s cubic-bezier(.4, 0, .2, 1) infinite; }
+@keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+.wait { display: grid; justify-items: center; gap: 1rem; margin: 18vh auto 0; color: var(--muted); text-align: center; }
+.sl { width: 132px; height: auto; color: var(--ink); }
+.sl .win { fill: oklch(95% 0.008 255); animation: light 2.6s ease-in-out infinite; }
+@keyframes light { 0%, 12% { fill: oklch(95% 0.008 255); } 28%, 78% { fill: oklch(86% 0.15 85); } 100% { fill: oklch(95% 0.008 255); } }
+.sl .flag { animation: raise 2.6s cubic-bezier(.2, .8, .2, 1) infinite; }
+@keyframes raise { 0% { transform: translateY(16px); opacity: 0; } 8% { opacity: 1; } 60%, 88% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(0); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sl *, .field.busy::after { animation-duration: 6s; } * { transition: none !important; } }
 @media (max-width: 560px) { header nav { gap: 1rem; } .results .id { display: none; } }
