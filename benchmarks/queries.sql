@@ -10,3 +10,7 @@ SELECT grade_level, sex, learners FROM enrollments WHERE beis_school_id = '10000
 SELECT s.region, SUM(e.learners) AS learners FROM enrollments e JOIN schools s ON s.beis_school_id = e.beis_school_id WHERE e.school_year = 2023 GROUP BY s.region;
 -- Q6 Grade 7 enrollment trend across years
 SELECT school_year, SUM(learners) AS learners FROM enrollments WHERE grade_level = 7 GROUP BY school_year ORDER BY school_year;
+-- Q7 App search: enrollments of schools named "santa"
+SELECT e.beis_school_id, s.school_name, e.school_year, e.grade_level, e.sex, e.learners FROM enrollments e JOIN schools s ON s.beis_school_id = e.beis_school_id WHERE (s.beis_school_id = 'santa' OR s.school_name LIKE '%santa%') ORDER BY e.school_year DESC, e.grade_level, e.sex LIMIT 100;
+-- Q8 App search: all female enrollments
+SELECT e.beis_school_id, s.school_name, e.school_year, e.grade_level, e.sex, e.learners FROM enrollments e JOIN schools s ON s.beis_school_id = e.beis_school_id WHERE e.sex = 'F' ORDER BY e.school_year DESC, e.grade_level, e.sex LIMIT 100;
