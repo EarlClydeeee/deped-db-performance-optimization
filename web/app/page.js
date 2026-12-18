@@ -54,8 +54,8 @@ export default async function Home({ searchParams }) {
             <p className="none">No schools match “{q}”. Try a shorter name.</p>
           ) : (
             <ul className="results">
-              {sch.rows.map((s) => (
-                <li key={s.beis_school_id}>
+              {sch.rows.map((s, i) => (
+                <li key={s.beis_school_id} style={{ "--i": i }}>
                   <Link href={`/school/${s.beis_school_id}`}>
                     <span className="name">{s.school_name}</span>
                     <span className="sub">{[s.municipality, s.division, s.region].filter(Boolean).join(" · ")}</span>
