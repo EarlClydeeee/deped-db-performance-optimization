@@ -9,6 +9,7 @@ export default function Layout({ children }) {
       <body>
         <nav>
           <Link href="/">Schools</Link>
+          <Link href="/enrollments">Enrollments</Link>
           <Link href="/summary">Summary</Link>
           <Link href="/add">Add school</Link>
         </nav>
