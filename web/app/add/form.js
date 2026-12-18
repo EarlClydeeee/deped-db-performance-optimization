@@ -7,8 +7,8 @@ const FIELDS = [["beis_school_id", "School ID"], ["school_name", "School name"],
 export default function AddForm() {
   const [state, action, pending] = useActionState(addSchool, {});
   return (
-    <form action={action} className="grid">
-      {state.error && <div className="err">{state.error}</div>}
+    <form action={action} className="formgrid">
+      {state.error && <div className="err" role="alert">{state.error}</div>}
       {FIELDS.map(([k, label]) => (
         <label key={k}>{label}<input name={k} defaultValue={state.v?.[k] ?? ""} required={k.startsWith("beis") || k === "school_name"} /></label>
       ))}

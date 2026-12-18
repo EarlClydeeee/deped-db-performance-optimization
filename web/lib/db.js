@@ -9,3 +9,10 @@ export const pool = (globalThis.pool ??= mysql.createPool({
   database: "deped_perf",
   connectionLimit: 5,
 }));
+
+// Runs a query and returns the rows with how long MySQL took, so pages can show the timing.
+export async function timed(sql, args) {
+  const t = performance.now();
+  const [rows] = await pool.query(sql, args);
+  return { rows, ms: Math.round(performance.now() - t) };
+}
