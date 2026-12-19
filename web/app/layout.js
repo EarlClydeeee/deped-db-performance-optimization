@@ -10,6 +10,7 @@ export default function Layout({ children }) {
         <header>
           <Link href="/" className="brand">DepEd Schools</Link>
           <nav aria-label="More">
+            <Link href="/">Search</Link>
             <Link href="/summary">Summary</Link>
             <Link href="/replication">Database</Link>
             <Link href="/add">Add school</Link>

@@ -13,6 +13,7 @@
   --ok-ink: oklch(40% 0.1 155);
   --ease: cubic-bezier(.16, 1, .3, 1);
   color-scheme: light;
+  interpolate-size: allow-keywords;
   accent-color: var(--accent);
 }
 * { box-sizing: border-box; }
@@ -42,21 +43,35 @@ h2 { font-size: 1rem; margin: 2.4rem 0 .8rem; letter-spacing: -.005em; }
 .home.searched { padding-top: 1vh; }
 .hero { font-size: clamp(2.1rem, 6vw, 3.2rem); font-weight: 650; letter-spacing: -.035em; line-height: 1.08; text-align: center; margin: 0 0 2.2rem; }
 .search { display: grid; grid-template-columns: minmax(0, 1fr); gap: .9rem; justify-items: center; }
-.seg { display: inline-flex; padding: 3px; border-radius: 999px; background: oklch(96% 0.006 255); }
-.seg label { cursor: pointer; }
-.seg input { position: absolute; opacity: 0; pointer-events: none; }
-.seg span { display: block; padding: .3rem 1rem; border-radius: 999px; font-size: .88rem; font-weight: 550; color: var(--muted); transition: background .2s, color .2s, box-shadow .2s; }
-.seg input:checked + span { background: #fff; color: var(--ink); box-shadow: 0 1px 2px oklch(20% 0.02 255 / .12), 0 1px 6px oklch(20% 0.02 255 / .06); }
-.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
 .field { display: flex; align-items: center; gap: .7rem; width: 100%; padding: .4rem .45rem .4rem 1.1rem; background: #fff; border: 1px solid var(--line); border-radius: 16px; color: var(--muted); box-shadow: 0 1px 2px oklch(20% 0.02 255 / .04), 0 8px 28px oklch(20% 0.02 255 / .06); transition: border-color .2s, box-shadow .2s; }
 .field:focus-within { border-color: var(--accent-mid); box-shadow: 0 1px 2px oklch(20% 0.02 255 / .04), 0 8px 28px oklch(45% 0.13 260 / .12); }
 .field input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; font: inherit; font-size: 1.05rem; color: var(--ink); padding: .7rem 0; }
 .field input::placeholder { color: oklch(58% 0.012 255); }
+.seg { position: relative; display: inline-flex; padding: 3px; border-radius: 999px; background: oklch(96% 0.006 255); }
+.seg label { position: relative; z-index: 1; cursor: pointer; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span { display: block; padding: .3rem 1rem; border-radius: 999px; font-size: .88rem; font-weight: 550; color: var(--muted); transition: background .2s, color .25s, box-shadow .2s; }
+.seg input:checked + span { background: #fff; color: var(--ink); box-shadow: 0 1px 2px oklch(20% 0.02 255 / .12), 0 1px 6px oklch(20% 0.02 255 / .06); }
+.seg input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg label:hover input:not(:checked) + span { color: var(--ink); }
+/* once measured, a single thumb slides between options and the options stop drawing their own background */
+.seg.ready input:checked + span { background: none; box-shadow: none; }
+.seg-thumb { position: absolute; z-index: 0; top: 3px; bottom: 3px; left: 0; border-radius: 999px; background: #fff; box-shadow: 0 1px 2px oklch(20% 0.02 255 / .12), 0 1px 6px oklch(20% 0.02 255 / .06); transition: transform .42s var(--ease), width .42s var(--ease); pointer-events: none; }
+.dd { position: relative; }
+.dd button.pick { display: inline-flex; align-items: center; gap: .55rem; height: 36px; padding: 0 .8rem 0 .95rem; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--muted); font: inherit; font-size: .88rem; font-weight: 500; cursor: pointer; transition: border-color .2s, background-color .2s, color .2s, box-shadow .2s; }
+.dd button.pick svg { transition: transform .3s var(--ease); }
+.dd button.pick:hover { border-color: oklch(82% 0.015 255); color: var(--ink); background: #fff; box-shadow: 0 1px 4px oklch(20% 0.02 255 / .06); }
+.dd button.pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.dd button.pick.set { background: var(--accent-soft); border-color: var(--accent-mid); color: var(--accent); font-weight: 600; }
+.dd[data-open] button.pick { border-color: var(--accent-mid); }
+.dd[data-open] button.pick svg { transform: rotate(180deg); }
+.menu { position: absolute; z-index: 30; top: calc(100% + 6px); left: 0; min-width: 100%; width: max-content; max-height: 280px; overflow-y: auto; margin: 0; padding: 5px; list-style: none; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 2px 6px oklch(20% 0.02 255 / .06), 0 14px 36px oklch(20% 0.02 255 / .14); opacity: 0; visibility: hidden; transform: translateY(-6px) scale(.97); transform-origin: top left; pointer-events: none; transition: opacity .16s ease, transform .24s var(--ease), visibility 0s .24s; }
+.dd[data-open] .menu { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: 0s; }
+.menu li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .45rem .7rem; border-radius: 9px; font-size: .88rem; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.menu li.act { background: var(--accent-soft); }
+.menu li[aria-selected="true"] { color: var(--accent); font-weight: 600; }
+.menu li svg { color: var(--accent); flex: none; }
 .opts { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; animation: enter .3s var(--ease) both; }
-.pick { appearance: none; -webkit-appearance: none; height: 36px; padding: 0 2rem 0 .95rem; border: 1px solid var(--line); border-radius: 999px; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a8190' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right .8rem center; color: var(--muted); font: inherit; font-size: .88rem; font-weight: 500; cursor: pointer; transition: border-color .2s, background-color .2s, color .2s, box-shadow .2s; }
-.pick:hover { border-color: oklch(82% 0.015 255); color: var(--ink); box-shadow: 0 1px 4px oklch(20% 0.02 255 / .06); }
-.pick:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.pick.set { background-color: var(--accent-soft); border-color: var(--accent-mid); color: var(--accent); font-weight: 600; }
 
 button { font: inherit; font-weight: 600; font-size: .9rem; color: #fff; background: var(--ink); border: 0; border-radius: 11px; padding: .7rem 1.2rem; cursor: pointer; transition: background .15s; }
 button:hover { background: var(--accent); }
@@ -105,6 +120,30 @@ tfoot td { font-weight: 650; }
 label { display: grid; gap: .3rem; font-size: .8rem; font-weight: 550; color: var(--muted); }
 details.panel summary { cursor: pointer; padding: .9rem 1.3rem; font-weight: 550; }
 details.panel[open] summary { border-bottom: 1px solid var(--line); }
+.addpage { max-width: 520px; margin: 0 auto; padding-top: 4vh; }
+.addpage h1, .addpage .lede { text-align: center; margin-inline: auto; }
+.addpage .lede { margin-bottom: 2rem; }
+.addform { max-width: none; gap: 1.3rem; padding: 0; border: 0; }
+.addform input:not([type="radio"]):not([type="hidden"]), .addform select { width: 100%; min-height: 46px; font-size: 1rem; font-weight: 450; }
+.addform input:focus, .addform select:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-color: var(--accent-mid); }
+.addform .grp { display: grid; gap: .5rem; }
+.addform .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: .6rem; }
+.addform .hint { margin: 0; text-align: left; font-size: .82rem; color: var(--muted); }
+.addform .ok-hint { color: var(--ok-ink); }
+.addform .newplace { display: grid; gap: .5rem; animation: enter .3s var(--ease) both; }
+.addform fieldset { border: 0; padding: 0; margin: 0; display: grid; gap: .4rem; }
+.addform legend { padding: 0; margin-bottom: .4rem; font-size: .8rem; font-weight: 550; color: var(--muted); }
+.addform .seg { justify-self: start; }
+.addform details summary { cursor: pointer; font-size: .85rem; font-weight: 550; color: var(--muted); width: fit-content; display: flex; align-items: center; gap: .4rem; list-style: none; }
+.addform details summary::-webkit-details-marker { display: none; }
+.addform details summary::before { content: ""; width: 12px; height: 12px; background: currentColor; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 6 6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .3s var(--ease); }
+.addform details[open] summary::before { transform: rotate(90deg); }
+.addform details::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size .35s var(--ease), opacity .25s ease, content-visibility .35s allow-discrete; }
+.addform details[open]::details-content { block-size: auto; opacity: 1; }
+.addform details summary:hover { color: var(--accent); }
+.addform .more { display: grid; gap: 1rem; padding: .9rem 2px 2px; margin-inline: -2px; }
+.addform button { justify-self: start; min-height: 46px; padding: .7rem 1.8rem; }
+@media (max-width: 560px) { .addform .two { grid-template-columns: 1fr; } .addform button { justify-self: stretch; } }
 .err { background: var(--bad-soft); color: var(--bad-ink); padding: .65rem .9rem; border-radius: 10px; }
 .ok { background: var(--ok-soft); color: var(--ok-ink); padding: .65rem .9rem; border-radius: 10px; }
 .bar { display: block; height: 6px; border-radius: 3px; background: var(--accent-soft); min-width: 120px; }
@@ -130,4 +169,4 @@ button.busy { pointer-events: none; background: var(--accent); }
 /* page changes: whatever the page renders eases in (the loader first, then the real content when the query finishes) */
 .page > * { animation: enter .3s var(--ease) both; }
 @keyframes enter { from { opacity: 0; transform: translateY(8px); } }
-@media (prefers-reduced-motion: reduce) { .page > *, .results li, .opts { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .seg-thumb, .menu, .dd button.pick svg { transition: none; } .addform details::details-content, .addform details summary::before { transition: none; } .page > *, .results li, .opts { animation: none; } }
